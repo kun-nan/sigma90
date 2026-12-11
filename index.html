@@ -1,1377 +1,168 @@
-<!--
-  SIGMA90 CHALLENGE — kun-nan.github.io/sigma90
-  Instagram: @sigma.challenge
-  Founder: @Kundan_nandlal
--->
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SIGMA90 CHALLENGE — 90 Days to Transform Your Body, Mind & Life</title>
-    <meta name="description" content="90 days. 3 Milestones. 6 Rules. No excuses. Transform your body, mind, and life. #Sigma90">
-    
-    <!-- OG Tags -->
-    <meta property="og:title" content="SIGMA90 CHALLENGE — 90 Days to Transform Your Body, Mind & Life">
-    <meta property="og:description" content="3 Milestones. 6 Rules. 1 Mission. Are you ready to become unstoppable?">
-    <meta property="og:url" content="https://kun-nan.github.io/sigma90">
-    <meta property="og:type" content="website">
-    <meta property="og:image" content="https://kun-nan.github.io/sigma90/assets/sigma_hero_mountain.png">
-    <link rel="preload" href="assets/sigma_hero_mountain.png" as="image" fetchpriority="high">
-
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Oswald:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-
-    <style>
-        :root {
-            --black:      #050507;
-            --black-2:    #0B0B0E;
-            --black-3:    #111115;
-            --yellow:     #E6B022;
-            --yellow-light:#F5D061;
-            --yellow-dim:  rgba(230, 176, 34, 0.15);
-            --white:      #F5F5FA;
-            --grey:       #A0A0AA;
-            --grey-dim:   #3F3F46;
-            --red:        #EF4444;
-            --red-dim:    rgba(239, 68, 68, 0.15);
-            --ease: cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        *, *::before, *::after {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        html, body {
-            overflow-x: hidden;
-            width: 100%;
-            max-width: 100%;
-        }
-
-        html {
-            scroll-behavior: smooth;
-            background-color: var(--black);
-            font-size: 16px;
-        }
-
-        body {
-            background-color: var(--black);
-            color: var(--white);
-            font-family: 'Montserrat', sans-serif;
-            font-weight: 400;
-            line-height: 1.7;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        /* Subtle digital noise texture in background */
-        body::before {
-            content: "";
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 2000;
-            opacity: 0.015;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
-        }
-
-        #scroll-progress {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 0%;
-            height: 3px;
-            background-color: var(--yellow);
-            z-index: 1500;
-            transition: width 0.1s linear;
-        }
-
-        h1, h2, h3, .font-heading { 
-            font-family: 'Oswald', sans-serif; 
-            font-weight: 700; 
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-
-        .mono {
-            font-family: 'IBM Plex Mono', monospace;
-        }
-
-        .yellow { color: var(--yellow); }
-        .yellow-light { color: var(--yellow-light); }
-
-        section { 
-            position: relative; 
-            padding: 8rem 2rem; 
-            max-width: 1300px; 
-            margin: 0 auto; 
-        }
-
-        .full-bleed { 
-            max-width: 100%; 
-            padding-left: 0; 
-            padding-right: 0; 
-        }
-
-        .container { 
-            max-width: 1200px; 
-            margin: 0 auto; 
-            padding: 0 2rem; 
-        }
-
-        .divider-yellow { 
-            width: 60px; 
-            height: 3px; 
-            background-color: var(--yellow); 
-            margin-bottom: 2rem; 
-        }
-
-        .reveal { 
-            opacity: 0; 
-            transform: translateY(30px); 
-            transition: opacity 1s var(--ease), transform 1s var(--ease); 
-        }
-
-        .reveal.active { 
-            opacity: 1; 
-            transform: translateY(0); 
-        }
-
-        .reveal-delay-1 { transition-delay: 0.15s; }
-        .reveal-delay-2 { transition-delay: 0.3s; }
-
-        /* Navigation */
-        nav {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            z-index: 1000;
-            padding: 1rem 3rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        nav::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: rgba(5, 5, 7, 0.8);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            z-index: -1;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-        }
-
-        .nav-logo-wrap {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .nav-logo { 
-            font-family: 'Oswald', sans-serif; 
-            color: var(--white); 
-            font-size: 1.6rem; 
-            text-decoration: none;
-            letter-spacing: 0.1em;
-            display: flex;
-            align-items: center;
-            gap: 0.4rem;
-        }
-
-        .nav-logo span {
-            color: var(--yellow);
-        }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 2rem;
-        }
-
-        .nav-link {
-            font-size: 0.8rem;
-            font-weight: 500;
-            color: var(--grey);
-            text-decoration: none;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            transition: color 0.3s;
-        }
-
-        .nav-link:hover {
-            color: var(--yellow);
-        }
-
-        .nav-cta {
-            display: inline-block;
-            padding: 0.5rem 1.25rem;
-            font-size: 0.75rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            color: var(--black);
-            background-color: var(--yellow);
-            border: 1px solid var(--yellow);
-            text-decoration: none;
-            transition: all 0.3s var(--ease);
-            border-radius: 4px;
-        }
-
-        .nav-cta:hover {
-            background-color: transparent;
-            color: var(--yellow);
-        }
-
-        /* Hero */
-        #hero {
-            min-height: 100vh;
-            min-height: 100dvh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            background-image: linear-gradient(to bottom, rgba(5, 5, 7, 0.4) 0%, rgba(5, 5, 7, 0.9) 100%), url('assets/sigma_hero_mountain.png');
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
-            padding-top: 6rem;
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 10;
-            width: 100%;
-            max-width: 900px;
-            display: flex;
-            flex-direction: column;
-            gap: 1.5rem;
-            padding: 0 2rem;
-        }
-
-        .hero-eyebrow {
-            font-size: 0.85rem;
-            letter-spacing: 0.3em;
-            color: var(--yellow);
-            text-transform: uppercase;
-            font-weight: 600;
-            opacity: 0;
-            animation: fadeUp 1.2s var(--ease) 0.3s forwards;
-        }
-
-        .hero-title {
-            font-size: clamp(3rem, 8vw, 6rem);
-            line-height: 0.95;
-            margin: 0;
-            opacity: 0;
-            animation: fadeUp 1.2s var(--ease) 0.6s forwards;
-            color: var(--white);
-            text-shadow: 0 4px 20px rgba(0,0,0,0.6);
-        }
-
-        .hero-title span:last-child {
-            color: var(--yellow);
-        }
-
-        .hero-subtitle {
-            font-size: clamp(0.9rem, 2.5vw, 1.2rem);
-            letter-spacing: 0.05em;
-            color: var(--white);
-            max-width: 700px;
-            margin: 0 auto;
-            opacity: 0;
-            animation: fadeUp 1.2s var(--ease) 0.9s forwards;
-        }
-
-        .hero-pillars {
-            display: flex;
-            justify-content: center;
-            gap: 1rem;
-            flex-wrap: wrap;
-            margin: 0.5rem 0;
-            opacity: 0;
-            animation: fadeUp 1.2s var(--ease) 1.1s forwards;
-        }
-
-        .pillar-badge {
-            font-family: 'IBM Plex Mono', monospace;
-            font-size: 0.75rem;
-            letter-spacing: 0.1em;
-            color: var(--grey);
-            border: 1px solid var(--grey-dim);
-            padding: 0.25rem 0.75rem;
-            border-radius: 100px;
-            text-transform: uppercase;
-        }
-
-        .pillar-badge.active {
-            color: var(--yellow);
-            border-color: var(--yellow);
-            background-color: var(--yellow-dim);
-        }
-
-        .hero-buttons {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1rem;
-            justify-content: center;
-            margin-top: 1rem;
-            opacity: 0;
-            animation: fadeUp 1.2s var(--ease) 1.4s forwards;
-        }
-
-        @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(40px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .btn {
-            display: inline-block;
-            padding: 1rem 2.25rem;
-            font-size: 0.8rem;
-            font-weight: 700;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-            transition: all 0.5s var(--ease);
-            cursor: pointer;
-            border-radius: 4px;
-            text-align: center;
-            text-decoration: none;
-        }
-
-        .btn-primary { 
-            background-color: var(--yellow); 
-            color: var(--black); 
-            border: 1px solid var(--yellow); 
-        }
-        
-        .btn-primary:hover { 
-            background-color: transparent; 
-            color: var(--yellow); 
-            transform: translateY(-3px); 
-            box-shadow: 0 10px 20px rgba(230, 176, 34, 0.15);
-        }
-
-        .btn-secondary { 
-            background-color: transparent; 
-            color: var(--white); 
-            border: 1px solid rgba(255,255,255,0.2); 
-        }
-
-        .btn-secondary:hover { 
-            border-color: var(--white); 
-            transform: translateY(-3px); 
-        }
-
-        /* Milestones Section */
-        #milestones {
-            background-color: var(--black-2);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
-        }
-
-        .section-header {
-            text-align: center;
-            margin-bottom: 5rem;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        .section-eyebrow {
-            font-family: 'IBM Plex Mono', monospace;
-            font-size: 0.8rem;
-            color: var(--yellow);
-            text-transform: uppercase;
-            letter-spacing: 0.2em;
-            margin-bottom: 0.75rem;
-        }
-
-        .section-title {
-            font-size: clamp(2.5rem, 5vw, 4rem);
-            line-height: 1.1;
-        }
-
-        .milestones-grid {
-            display: grid;
-            grid-template-columns: 1fr auto 1fr auto 1fr;
-            align-items: center;
-            gap: 1rem;
-            margin-top: 3rem;
-        }
-
-        .milestone-card {
-            background: var(--black-3);
-            border: 1px solid var(--grey-dim);
-            padding: 3rem 2.5rem;
-            border-radius: 8px;
-            text-align: center;
-            transition: all 0.5s var(--ease);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .milestone-card::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 3px;
-            background: var(--grey-dim);
-            transition: background-color 0.5s var(--ease);
-        }
-
-        .milestone-card:hover {
-            transform: translateY(-8px);
-            border-color: var(--yellow);
-            box-shadow: 0 15px 30px rgba(230, 176, 34, 0.05);
-        }
-
-        .milestone-card:hover::before {
-            background: var(--yellow);
-        }
-
-        .milestone-day {
-            font-size: clamp(3rem, 6vw, 4.5rem);
-            line-height: 1;
-            color: var(--white);
-            margin-bottom: 0.5rem;
-            display: flex;
-            align-items: baseline;
-            justify-content: center;
-            gap: 0.25rem;
-        }
-
-        .milestone-day span {
-            font-size: 1rem;
-            color: var(--yellow);
-            font-family: 'IBM Plex Mono', monospace;
-        }
-
-        .milestone-badge {
-            display: inline-block;
-            padding: 0.3rem 1rem;
-            background-color: var(--yellow-dim);
-            color: var(--yellow);
-            font-size: 0.7rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            margin-bottom: 1.5rem;
-            border-radius: 4px;
-        }
-
-        .milestone-icon {
-            color: var(--grey);
-            margin-bottom: 1.5rem;
-            transition: color 0.5s var(--ease);
-        }
-
-        .milestone-card:hover .milestone-icon {
-            color: var(--yellow);
-        }
-
-        .milestone-title {
-            font-size: 1.4rem;
-            margin-bottom: 1rem;
-            color: var(--white);
-        }
-
-        .milestone-desc {
-            color: var(--grey);
-            font-size: 0.9rem;
-            line-height: 1.6;
-        }
-
-        .milestone-arrow {
-            color: var(--yellow);
-            font-size: 1.5rem;
-            animation: pulseArrow 2s infinite ease-in-out;
-        }
-
-        @keyframes pulseArrow {
-            0%, 100% { transform: translateX(0); opacity: 0.3; }
-            50% { transform: translateX(5px); opacity: 1; }
-        }
-
-        /* Rules Section */
-        .rules-container {
-            display: flex;
-            flex-direction: column;
-            gap: 5rem;
-            margin-top: 4rem;
-        }
-
-        .rule-card {
-            display: grid;
-            grid-template-columns: 1fr 1.2fr;
-            border: 1px solid var(--grey-dim);
-            background: var(--black-2);
-            border-radius: 8px;
-            overflow: hidden;
-            transition: all 0.5s var(--ease);
-        }
-
-        .rule-card:hover {
-            border-color: var(--yellow);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-        }
-
-        .rule-card:nth-child(even) {
-            grid-template-columns: 1.2fr 1fr;
-        }
-
-        .rule-card:nth-child(even) .rule-image-container {
-            order: 2;
-        }
-
-        .rule-image-container {
-            position: relative;
-            min-height: 450px;
-            background-color: var(--black-3);
-            overflow: hidden;
-        }
-
-        .rule-image {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            filter: grayscale(0.4) contrast(1.1);
-            transition: all 0.8s var(--ease);
-        }
-
-        .rule-card:hover .rule-image {
-            filter: grayscale(0) contrast(1.05);
-            transform: scale(1.03);
-        }
-
-        .rule-image-overlay {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(to top, rgba(5,5,7,0.8), rgba(5,5,7,0.1));
-            pointer-events: none;
-        }
-
-        .rule-text-content {
-            padding: 5rem;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-
-        .rule-meta {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .rule-number {
-            font-family: 'Oswald', sans-serif;
-            font-size: 3rem;
-            color: var(--yellow);
-            line-height: 1;
-        }
-
-        .rule-tag {
-            font-family: 'IBM Plex Mono', monospace;
-            font-size: 0.7rem;
-            text-transform: uppercase;
-            letter-spacing: 0.15em;
-            color: var(--grey);
-            border-left: 2px solid var(--yellow);
-            padding-left: 0.75rem;
-        }
-
-        .rule-title-text {
-            font-size: 2.2rem;
-            line-height: 1.2;
-            margin-bottom: 1.5rem;
-            color: var(--white);
-        }
-
-        .rule-desc-text {
-            color: var(--grey);
-            font-size: 1rem;
-            line-height: 1.8;
-        }
-
-        /* Interactive Tracker Dashboard */
-        #tracker {
-            background-color: var(--black-2);
-            border-top: 1px solid rgba(255, 255, 255, 0.03);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
-        }
-
-        .tracker-panel {
-            background: var(--black-3);
-            border: 1px solid var(--grey-dim);
-            border-radius: 12px;
-            padding: 4rem;
-            margin-top: 2rem;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
-        }
-
-        /* Mobile Hamburger Menu Toggle */
-        .nav-toggle {
-            display: none;
-            flex-direction: column;
-            justify-content: space-between;
-            width: 24px;
-            height: 16px;
-            background: transparent;
-            border: none;
-            cursor: pointer;
-            z-index: 1100;
-            padding: 0;
-        }
-
-        .nav-toggle span {
-            width: 100%;
-            height: 2px;
-            background-color: var(--white);
-            transition: all 0.3s var(--ease);
-        }
-
-        .nav-toggle span:nth-child(1) { transform-origin: top left; }
-        .nav-toggle span:nth-child(2) { transform-origin: left center; }
-        .nav-toggle span:nth-child(3) { transform-origin: bottom left; }
-
-        .nav-open .nav-toggle span:nth-child(1) {
-            transform: rotate(45deg) translate(2px, -1px);
-            background-color: var(--yellow);
-        }
-        .nav-open .nav-toggle span:nth-child(2) {
-            opacity: 0;
-            transform: scaleX(0);
-        }
-        .nav-open .nav-toggle span:nth-child(3) {
-            transform: rotate(-45deg) translate(2px, 1px);
-            background-color: var(--yellow);
-        }
-
-        body.no-scroll {
-            overflow: hidden;
-        }
-
-        /* Failure & Warning Callout */
-        #failure {
-            background-color: var(--black);
-            padding: 10rem 2rem;
-            border-bottom: 1px solid rgba(255,255,255,0.03);
-        }
-
-        .failure-box {
-            border: 2px solid var(--red);
-            background: linear-gradient(135deg, rgba(239, 68, 68, 0.05) 0%, rgba(5,5,7,0.9) 100%);
-            border-radius: 12px;
-            padding: 5rem;
-            text-align: center;
-            max-width: 900px;
-            margin: 0 auto;
-            position: relative;
-            overflow: hidden;
-            box-shadow: 0 15px 50px rgba(239, 68, 68, 0.08);
-        }
-
-        .failure-box::before {
-            content: "Σ";
-            position: absolute;
-            right: -50px;
-            bottom: -50px;
-            font-size: 20rem;
-            color: rgba(239, 68, 68, 0.02);
-            font-family: 'Oswald', sans-serif;
-            pointer-events: none;
-        }
-
-        .failure-title {
-            color: var(--red);
-            font-size: 3.5rem;
-            margin-bottom: 1.5rem;
-            text-shadow: 0 0 20px rgba(239, 68, 68, 0.2);
-        }
-
-        .failure-desc {
-            max-width: 600px;
-            margin: 0 auto 3rem;
-            font-size: 1.1rem;
-            color: var(--grey);
-            line-height: 1.8;
-        }
-
-        .failure-desc strong {
-            color: var(--white);
-        }
-
-        .btn-danger {
-            background-color: transparent;
-            color: var(--red);
-            border: 2px solid var(--red);
-        }
-
-        .btn-danger:hover {
-            background-color: var(--red);
-            color: var(--white);
-            box-shadow: 0 0 25px rgba(239, 68, 68, 0.3);
-            transform: translateY(-2px);
-        }
-
-        /* FAQ Section */
-        #faq {
-            background-color: var(--black-2);
-        }
-
-        .faq-grid {
-            display: grid;
-            grid-template-columns: 1fr 2fr;
-            gap: 5rem;
-        }
-
-        .faq-item {
-            border-bottom: 1px solid var(--grey-dim);
-            padding: 2rem 0;
-            cursor: pointer;
-            transition: all 0.3s;
-        }
-
-        .faq-item:hover {
-            padding-left: 0.5rem;
-            border-color: var(--yellow);
-        }
-
-        .faq-question {
-            font-family: 'Oswald', sans-serif;
-            font-size: 1.5rem;
-            color: var(--white);
-            margin-bottom: 0.5rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .faq-question::after {
-            content: "+";
-            font-size: 1.2rem;
-            color: var(--yellow);
-            transition: transform 0.4s;
-        }
-
-        .faq-item.active .faq-question::after {
-            transform: rotate(45deg);
-            color: var(--white);
-        }
-
-        .faq-answer {
-            font-size: 0.95rem;
-            color: var(--grey);
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.4s var(--ease);
-            line-height: 1.8;
-        }
-
-        .faq-item.active .faq-answer {
-            max-height: 500px;
-            padding-top: 1rem;
-            padding-bottom: 1rem;
-        }
-
-        /* Founder Section */
-        #founder {
-            background-color: var(--black);
-            padding: 8rem 2rem;
-            text-align: center;
-            border-top: 1px solid rgba(255,255,255,0.03);
-        }
-
-        .founder-name {
-            font-family: 'Oswald', sans-serif;
-            font-size: 2.5rem;
-            color: var(--yellow);
-            letter-spacing: 0.1em;
-            line-height: 1.2;
-            margin-bottom: 0.5rem;
-        }
-
-        .founder-label {
-            font-size: 0.75rem;
-            color: var(--grey);
-            text-transform: uppercase;
-            letter-spacing: 0.3em;
-        }
-
-        /* Final CTA */
-        #cta {
-            text-align: center;
-            padding: 12rem 2rem;
-            background: radial-gradient(circle at center, var(--black-2) 0%, var(--black) 100%);
-            border-top: 1px solid rgba(255,255,255,0.03);
-        }
-
-        .cta-sigma-logo {
-            font-size: 4rem;
-            color: var(--yellow);
-            margin-bottom: 2rem;
-            font-family: 'Oswald', sans-serif;
-            text-shadow: 0 0 20px var(--yellow-dim);
-        }
-
-        .cta-title {
-            font-size: clamp(3rem, 10vw, 8rem);
-            line-height: 0.9;
-            margin-bottom: 2rem;
-        }
-
-        .cta-title span {
-            color: var(--yellow);
-        }
-
-        .cta-subtext {
-            font-size: clamp(1rem, 2.5vw, 1.2rem);
-            color: var(--grey);
-            max-width: 600px;
-            margin: 0 auto 3.5rem;
-        }
-
-        /* Footer */
-        footer {
-            border-top: 1px solid var(--grey-dim);
-            background: var(--black-2);
-            padding: 3rem;
-        }
-
-        .footer-content {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 2rem;
-        }
-
-        .footer-brand {
-            font-family: 'Oswald', sans-serif;
-            font-size: 1.5rem;
-            color: var(--white);
-            letter-spacing: 0.1em;
-        }
-
-        .footer-brand span {
-            color: var(--yellow);
-        }
-
-        .footer-meta {
-            font-size: 0.8rem;
-            color: var(--grey-dim);
-        }
-
-        .footer-link {
-            font-size: 0.85rem;
-            color: var(--grey);
-            text-decoration: none;
-            transition: color 0.3s;
-        }
-
-        .footer-link:hover {
-            color: var(--yellow);
-        }
-
-        /* Mobile Responsive Overrides */
-        @media (max-width: 1024px) {
-            #hero {
-                background-attachment: scroll;
-            }
-
-            .milestones-grid {
-                grid-template-columns: 1fr;
-                gap: 2rem;
-            }
-
-            .milestone-arrow {
-                transform: rotate(90deg);
-                margin: 0.5rem auto;
-                animation: pulseArrowVertical 2s infinite ease-in-out;
-            }
-
-            @keyframes pulseArrowVertical {
-                0%, 100% { transform: translateY(0) rotate(90deg); opacity: 0.3; }
-                50% { transform: translateY(5px) rotate(90deg); opacity: 1; }
-            }
-
-            .rule-card, .rule-card:nth-child(even) {
-                grid-template-columns: 1fr;
-            }
-
-            .rule-card:nth-child(even) .rule-image-container {
-                order: 0;
-            }
-
-            .rule-image-container {
-                min-height: 300px;
-            }
-
-            .rule-text-content {
-                padding: 3rem 2rem;
-            }
-
-            .faq-grid {
-                grid-template-columns: 1fr;
-                gap: 3rem;
-            }
-        }
-
-        @media (max-width: 768px) {
-            nav {
-                padding: 1rem 1.5rem;
-            }
-
-            .nav-toggle {
-                display: flex;
-            }
-
-            .nav-cta {
-                padding: 0.4rem 0.8rem;
-                font-size: 0.7rem;
-                margin-right: 1rem;
-            }
-
-            .nav-links {
-                position: fixed;
-                top: 0;
-                left: 0;
-                width: 100%;
-                height: 100dvh;
-                background: rgba(5, 5, 7, 0.98);
-                backdrop-filter: blur(20px);
-                -webkit-backdrop-filter: blur(20px);
-                display: flex;
-                flex-direction: column;
-                justify-content: center;
-                align-items: center;
-                gap: 2.5rem;
-                z-index: 1000;
-                transform: translateY(-100%);
-                transition: transform 0.5s var(--ease);
-            }
-
-            .nav-open .nav-links {
-                transform: translateY(0);
-            }
-            
-            .nav-links a {
-                font-size: 1.5rem;
-                font-weight: 700;
-                color: var(--white);
-                letter-spacing: 0.15em;
-                opacity: 0;
-                transform: translateY(20px);
-                transition: opacity 0.4s var(--ease), transform 0.4s var(--ease);
-            }
-
-            .nav-open .nav-links a {
-                opacity: 1;
-                transform: translateY(0);
-            }
-
-            .nav-open .nav-links a:nth-child(1) { transition-delay: 0.1s; }
-            .nav-open .nav-links a:nth-child(2) { transition-delay: 0.15s; }
-            .nav-open .nav-links a:nth-child(3) { transition-delay: 0.2s; }
-            .nav-open .nav-links a:nth-child(4) { transition-delay: 0.25s; }
-            .nav-open .nav-links a:nth-child(5) { transition-delay: 0.3s; }
-
-            .mobile-only-cta {
-                display: inline-block !important;
-            }
-
-            .hero-title {
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-                gap: 0.25rem;
-                font-size: clamp(2.2rem, 11vw, 3.8rem);
-                line-height: 1;
-                word-wrap: break-word;
-            }
-
-            .hero-title span {
-                display: block;
-            }
-
-            .hero-subtitle {
-                font-size: 1rem;
-                padding: 0 1rem;
-                line-height: 1.6;
-            }
-
-            section {
-                padding: 5rem 1.5rem;
-            }
-
-            .tracker-panel {
-                padding: 2.5rem 1.5rem;
-            }
-
-            .failure-box {
-                padding: 3rem 1.5rem;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SIGMA90: Free 90-Day Discipline Challenge + Tracker</title>
+<meta name="description" content="Build discipline in 90 days with six simple rules: a one-hour workout six days a week, 3L of water, no smoking or alcohol. Free printable tracker PDF.">
+<meta name="author" content="Kundan Nandlal">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#f4efe4">
+<link rel="canonical" href="https://kun-nan.github.io/sigma90/">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SIGMA90">
+<meta property="og:title" content="SIGMA90: Free 90-Day Discipline Challenge + Tracker">
+<meta property="og:description" content="Build discipline in 90 days with six simple rules: a one-hour workout six days a week, 3L of water, no smoking or alcohol. Free printable tracker PDF.">
+<meta property="og:url" content="https://kun-nan.github.io/sigma90/">
+<meta property="og:image" content="https://kun-nan.github.io/sigma90/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A hiker on a mountain summit holding a flag with the Sigma symbol">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="assets/hero.jpg" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,500&family=Instrument+Sans:wght@400;600&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://kun-nan.github.io/sigma90/#site", "url": "https://kun-nan.github.io/sigma90/", "name": "SIGMA90", "inLanguage": "en"}, {"@type": "WebPage", "@id": "https://kun-nan.github.io/sigma90/#page", "url": "https://kun-nan.github.io/sigma90/", "name": "SIGMA90: Free 90-Day Discipline Challenge + Tracker", "description": "Build discipline in 90 days with six simple rules: a one-hour workout six days a week, 3L of water, no smoking or alcohol. Free printable tracker PDF.", "isPartOf": {"@id": "https://kun-nan.github.io/sigma90/#site"}, "primaryImageOfPage": "https://kun-nan.github.io/sigma90/assets/og.jpg", "author": {"@type": "Person", "name": "Kundan Nandlal"}}, {"@type": "FAQPage", "@id": "https://kun-nan.github.io/sigma90/#faqs", "mainEntity": [{"@type": "Question", "name": "Is SIGMA90 free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. There is no fee, and the tracker PDF is free to download. You register through a short Google Form."}}, {"@type": "Question", "name": "What counts as a workout?", "acceptedAnswer": {"@type": "Answer", "text": "Any dedicated physical effort lasting a full 60 minutes, such as weight training, running, swimming, calisthenics or yoga. Passive stretching does not count."}}, {"@type": "Question", "name": "Do workouts have to be outdoors?", "acceptedAnswer": {"@type": "Answer", "text": "No. Train indoors or outdoors, whichever lets you do the full hour."}}, {"@type": "Question", "name": "What counts as mental training?", "acceptedAnswer": {"@type": "Answer", "text": "Active practice, such as learning a language or playing a musical instrument. Listening to podcasts or reading for entertainment does not count."}}, {"@type": "Question", "name": "Can I skip logging a day?", "acceptedAnswer": {"@type": "Answer", "text": "No. Logging is Rule 6, so a missed log means starting again from Day 1."}}]}]}</script>
+<style>:root{--bg:#f4efe4;--surface:#ebe4d3;--ink:#1d1c17;--muted:#575347;--line:#d8cfba;--line-strong:#a99e83;--accent:#e8ae1c;--accent-text:#7d5800;--on-accent:#1d1c17;--serif:'Fraunces',Georgia,serif;--weight:500}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 'Instrument Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent-text);outline-offset:3px}
+.wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+h1,h2,h3{font-family:var(--serif);font-weight:var(--weight);line-height:1.08;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(2.75rem,7vw,5.25rem)}
+h2{font-size:clamp(2.1rem,4.4vw,3.4rem)}
+h3{font-size:clamp(1.45rem,2.4vw,1.9rem)}
+em{font-style:italic;color:var(--accent-text)}
+p{text-wrap:pretty}
+.muted{color:var(--muted)}
+.kicker{font-size:.95rem;font-weight:600;color:var(--accent-text);margin-bottom:1rem}
+.skip{position:absolute;left:-999px;background:var(--accent);color:var(--on-accent);padding:.75rem 1rem;z-index:20}
+.skip:focus{left:1rem;top:1rem}
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:4.25rem}
+.logo{font-family:var(--serif);font-size:1.6rem;text-decoration:none;min-height:44px;display:flex;align-items:center}
+.logo b{color:var(--accent-text);font-weight:inherit}
+nav{display:flex;align-items:center;gap:1.75rem}
+nav a:not(.btn){text-decoration:none;font-size:.95rem;color:var(--muted);padding:.65rem 0}
+nav a:not(.btn):hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.7rem 1.6rem;border-radius:100px;font-weight:600;text-decoration:none;border:1.5px solid var(--accent);background:var(--accent);color:var(--on-accent);transition:transform .25s,filter .25s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.07)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line-strong)}
+.btn.small{min-height:44px;padding:.5rem 1.15rem;font-size:.95rem}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(2rem,6vw,5rem);align-items:center;padding-block:clamp(2.5rem,7vw,6rem)}
+.lead{font-size:clamp(1.1rem,1.6vw,1.3rem);color:var(--muted);max-width:34rem;margin-top:1.5rem}
+.note{font-size:.95rem;color:var(--muted);margin-top:1rem}
+.arch{border-radius:999px 999px 18px 18px;overflow:hidden;aspect-ratio:4/5;border:1px solid var(--line)}
+.arch img{width:100%;height:100%;object-fit:cover}
+section{padding-block:clamp(4rem,9vw,7.5rem);scroll-margin-top:4rem}
+.alt{background:var(--surface);border-block:1px solid var(--line)}
+.head{max-width:40rem;margin-bottom:3rem}
+.head p:not(.kicker){margin-top:1rem;color:var(--muted)}
+.days{display:grid;grid-template-columns:repeat(var(--cols),1fr);gap:clamp(1rem,3vw,2.5rem)}
+.stage{border-top:1px solid var(--line-strong);padding-top:1.25rem}
+.stage .dots{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin-bottom:1.5rem;max-width:20rem}
+.stage .dots i{aspect-ratio:1;border-radius:3px;border:1px solid var(--line-strong)}
+.stage .dots i:last-child{background:var(--accent);border-color:var(--accent)}
+.stage strong{display:block;font-size:.95rem;color:var(--accent-text)}
+.stage h3{margin:.25rem 0 .5rem}
+.stage p{color:var(--muted)}
+.rules{list-style:none}
+.rule{display:grid;grid-template-columns:5rem 1fr 15rem;gap:clamp(1rem,3vw,2.5rem);align-items:center;padding-block:2.25rem;border-top:1px solid var(--line)}
+.rule .num{font-family:var(--serif);font-size:3rem;line-height:1;color:var(--accent-text);align-self:start}
+.rule h3{margin-bottom:.6rem}
+.rule p{color:var(--muted);max-width:36rem}
+.rule img{width:15rem;aspect-ratio:4/3;object-fit:cover;border-radius:14px}
+.reset{text-align:center}
+.reset h2{font-size:clamp(2.6rem,7vw,5rem)}
+.reset p{max-width:34rem;margin:1.5rem auto 0;color:var(--muted)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1.25rem}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:2rem}
+.card h3{margin-bottom:.75rem}
+.card p,.card li{color:var(--muted)}
+.card ul{padding-left:1.1rem}
+.card li+li{margin-top:.5rem}
+.split{display:grid;grid-template-columns:1fr 1.5fr;gap:clamp(2rem,6vw,5rem);align-items:start}
+details{border-top:1px solid var(--line)}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:1rem;padding:1.35rem 0;font-family:var(--serif);font-size:1.35rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--accent-text)}
+details[open] summary::after{content:"\2212"}
+details p{padding-bottom:1.5rem;color:var(--muted)}
+.safety{border:1px solid var(--line-strong);border-radius:18px;padding:1.75rem 2rem;margin-top:3rem}
+.safety h3{font-size:1.25rem;margin-bottom:.5rem}
+.safety p{color:var(--muted);font-size:1rem}
+.final{text-align:center}
+.final .actions{justify-content:center}
+.final p{margin-top:1.25rem;color:var(--muted)}
+.sign{margin-top:3rem;font-family:var(--serif);font-style:italic;font-size:1.4rem}
+.sign span{display:block;font:400 .95rem 'Instrument Sans',sans-serif;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding-block:2rem;font-size:.95rem;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
+@media (max-width:820px){
+ .hero,.split{grid-template-columns:1fr}
+ .days{grid-template-columns:1fr}
+ nav a:not(.btn){display:none}
+ .arch{aspect-ratio:1;border-radius:200px 200px 18px 18px;max-width:28rem;width:100%;margin-inline:auto}
+ .rule{grid-template-columns:3.25rem 1fr;align-items:start}
+ .rule .num{font-size:2.25rem}
+ .rule img{grid-column:2;width:100%;max-width:24rem}
+}
+</style>
 </head>
 <body>
-
-    <div id="scroll-progress"></div>
-
-    <nav>
-        <div class="nav-logo-wrap">
-            <a href="#" class="nav-logo"><span>Σ</span> SIGMA90</a>
-        </div>
-        <div class="nav-links">
-            <a href="#milestones" class="nav-link">Milestones</a>
-            <a href="#rules" class="nav-link">Rules</a>
-            <a href="#tracker" class="nav-link">PDF Tracker</a>
-            <a href="#faq" class="nav-link">FAQ</a>
-            <a href="https://forms.gle/XRfM2ub7mzf88MTv8" target="_blank" class="btn btn-primary mobile-only-cta" style="margin-top: 1rem; padding: 0.8rem 2rem; font-size: 0.8rem; width: 80%; display: none;">Start Challenge</a>
-        </div>
-        <a href="https://forms.gle/XRfM2ub7mzf88MTv8" target="_blank" class="nav-cta">Start Challenge</a>
-        <button class="nav-toggle" id="nav-toggle" aria-label="Toggle Navigation">
-            <span></span>
-            <span></span>
-            <span></span>
-        </button>
-    </nav>
-
-    <section id="hero" class="full-bleed">
-        <div class="hero-content">
-            <p class="hero-eyebrow">3 Milestones. 1 Mission.</p>
-            <h1 class="hero-title"><span>SIGMA90</span> <span>CHALLENGE</span></h1>
-            <p class="hero-subtitle">90 Days to transform your body, mind, and life. Cultivate absolute discipline, consistency, and mental grit.</p>
-            <div class="hero-pillars">
-                <span class="pillar-badge active">Discipline</span>
-                <span class="pillar-badge active">Focus</span>
-                <span class="pillar-badge active">Consistency</span>
-                <span class="pillar-badge active">Freedom</span>
-            </div>
-            <div class="hero-buttons">
-                <a href="https://forms.gle/XRfM2ub7mzf88MTv8" target="_blank" class="btn btn-primary">Start the Challenge</a>
-                <a href="#tracker" class="btn btn-secondary">Download PDF Tracker</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Milestones Section -->
-    <section id="milestones">
-        <div class="section-header reveal">
-            <span class="section-eyebrow">The Evolution Path</span>
-            <h2 class="section-title">3 Milestones. 1 Mission.</h2>
-            <div class="divider-yellow" style="margin-top: 1.5rem; margin-bottom: 0;"></div>
-        </div>
-
-        <div class="milestones-grid">
-            <!-- Milestone 1 -->
-            <div class="milestone-card reveal">
-                <div class="milestone-icon">
-                    <!-- Peak SVG -->
-                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>
-                </div>
-                <div class="milestone-day">30<span>DAYS</span></div>
-                <div class="milestone-badge">Build the Foundation</div>
-                <h3 class="milestone-title">Build Habits</h3>
-                <p class="milestone-desc">Adapt your body and mind to absolute consistency. Cut out weak negotiations and secure your baseline discipline.</p>
-            </div>
-
-            <!-- Arrow 1 -->
-            <div class="milestone-arrow reveal reveal-delay-1">»</div>
-
-            <!-- Milestone 2 -->
-            <div class="milestone-card reveal reveal-delay-1">
-                <div class="milestone-icon">
-                    <!-- Trend Up SVG -->
-                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></svg>
-                </div>
-                <div class="milestone-day">60<span>DAYS</span></div>
-                <div class="milestone-badge">Raise the Standard</div>
-                <h3 class="milestone-title">Push Limits</h3>
-                <p class="milestone-desc">Increase the intensity. Overcome stagnation, break mental boundaries, and solidify your cognitive momentum.</p>
-            </div>
-
-            <!-- Arrow 2 -->
-            <div class="milestone-arrow reveal reveal-delay-2">»</div>
-
-            <!-- Milestone 3 -->
-            <div class="milestone-card reveal reveal-delay-2">
-                <div class="milestone-icon">
-                    <!-- Trophy SVG -->
-                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.45 1-1 1H4v2h16v-2h-5c-.55 0-1-.45-1-1v-2.34"/><path d="M12 2a6 6 0 0 1 6 6v5a6 6 0 0 1-6 6 6 6 0 0 1-6-6V8a6 6 0 0 1 6-6z"/></svg>
-                </div>
-                <div class="milestone-day">90<span>DAYS</span></div>
-                <div class="milestone-badge">Become Unstoppable</div>
-                <h3 class="milestone-title">Transform Completely</h3>
-                <p class="milestone-desc">Forge a new identity. Complete the final push, cross the barrier, and live as an unbroken, self-mastered individual.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Rules Section -->
-    <section id="rules">
-        <div class="section-header reveal">
-            <span class="section-eyebrow">The Protocol Code</span>
-            <h2 class="section-title">The Six Rules</h2>
-            <div class="divider-yellow" style="margin-top: 1.5rem; margin-bottom: 0;"></div>
-        </div>
-
-        <div class="rules-container">
-            <!-- RULE 01 -->
-            <div class="rule-card reveal">
-                <div class="rule-image-container">
-                    <img class="rule-image" src="assets/rule_modern_indian_park_pushups_1776685916549.png" alt="1 Hour Workout" loading="lazy">
-                    <div class="rule-image-overlay"></div>
-                </div>
-                <div class="rule-text-content">
-                    <div class="rule-meta">
-                        <div class="rule-number">01</div>
-                        <div class="rule-tag">PHYSICAL PROTOCOL</div>
-                    </div>
-                    <h3 class="rule-title-text">1 Hour Workout. <span>Daily 6 Days a Week.</span></h3>
-                    <p class="rule-desc-text">Consistency is key. Devote exactly 60 minutes to high-performance physical execution each day. No cutting sessions short, no excuses. Make fitness non-negotiable.</p>
-                </div>
-            </div>
-
-            <!-- RULE 02 -->
-            <div class="rule-card reveal">
-                <div class="rule-text-content">
-                    <div class="rule-meta">
-                        <div class="rule-number">02</div>
-                        <div class="rule-tag">RECOVERY PROTOCOL</div>
-                    </div>
-                    <h3 class="rule-title-text">1 Rest Day. <span>Weekly.</span></h3>
-                    <p class="rule-desc-text">Dedicate one full day per week to absolute physical recovery. Do not engage in structured workouts. Recharge the nervous system to avoid burnout and emerge stronger.</p>
-                </div>
-                <div class="rule-image-container">
-                    <img class="rule-image" src="assets/rule_indian_recovery_rest_1776684453520.png" alt="Rest Day" loading="lazy">
-                    <div class="rule-image-overlay"></div>
-                </div>
-            </div>
-
-            <!-- RULE 03 -->
-            <div class="rule-card reveal">
-                <div class="rule-image-container">
-                    <!-- Clean inline background pattern for water -->
-                    <div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at center, #0B1E2B 0%, var(--black-2) 100%); position: relative;">
-                        <svg width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="opacity: 0.85; filter: drop-shadow(0 0 20px rgba(56,189,248,0.25));"><path d="M12 22a7 7 0 0 0 7-7c0-4.3-7-11-7-11S5 10.7 5 15a7 7 0 0 0 7 7z"/></svg>
-                    </div>
-                    <div class="rule-image-overlay"></div>
-                </div>
-                <div class="rule-text-content">
-                    <div class="rule-meta">
-                        <div class="rule-number">03</div>
-                        <div class="rule-tag">BIOLOGICAL PROTOCOL</div>
-                    </div>
-                    <h3 class="rule-title-text">3 Litres Water. <span>Daily Quota.</span></h3>
-                    <p class="rule-desc-text">Hydrate your body, keep cognitive function sharp, and flush out metabolic toxins. Log your volume daily.</p>
-                </div>
-            </div>
-
-            <!-- RULE 04 & 05 Combined or alternate layout -->
-            <div class="rule-card reveal">
-                <div class="rule-text-content">
-                    <div class="rule-meta">
-                        <div class="rule-number">04</div>
-                        <div class="rule-tag">TOXIN REMOVAL</div>
-                    </div>
-                    <h3 class="rule-title-text">No Cigarettes & Alcohol. <span>Zero Tolerance.</span></h3>
-                    <p class="rule-desc-text">Remove neurological suppressants and carcinogens entirely. Protect your cellular longevity, and maintain absolute mental clarity and alertness.</p>
-                </div>
-                <div class="rule-image-container">
-                    <div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at center, #2C0F0F 0%, var(--black-2) 100%); position: relative;">
-                        <svg width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="opacity: 0.8; filter: drop-shadow(0 0 20px rgba(239,68,68,0.25));">
-                            <circle cx="12" cy="12" r="10"/>
-                            <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/>
-                        </svg>
-                    </div>
-                    <div class="rule-image-overlay"></div>
-                </div>
-            </div>
-
-            <!-- RULE 05 -->
-            <div class="rule-card reveal">
-                <div class="rule-image-container">
-                    <img class="rule-image" src="assets/rule_modern_indian_language_learning.png" alt="Mental Training" loading="lazy">
-                    <div class="rule-image-overlay"></div>
-                </div>
-                <div class="rule-text-content">
-                    <div class="rule-meta">
-                        <div class="rule-number">05</div>
-                        <div class="rule-tag">COGNITIVE EXPANSION</div>
-                    </div>
-                    <h3 class="rule-title-text">10 Mins of Mental Training. <span>Daily.</span></h3>
-                    <p class="rule-desc-text">Train your mind for neuroplasticity. Devote 10 minutes daily to active mental exercises: language learning or practicing a musical instrument. Push cognitive boundaries.</p>
-                </div>
-            </div>
-
-            <!-- RULE 06 -->
-            <div class="rule-card reveal">
-                <div class="rule-text-content">
-                    <div class="rule-meta">
-                        <div class="rule-number">06</div>
-                        <div class="rule-tag">LOGGING & INTEGRITY</div>
-                    </div>
-                    <h3 class="rule-title-text">Daily Checklist & Log. <span>Unbroken.</span></h3>
-                    <p class="rule-desc-text">Log your activities, track your status, and keep record of your path. A protocol not logged is a protocol not managed. Hold yourself 100% accountable using our downloadable tracker PDF below.</p>
-                </div>
-                <div class="rule-image-container">
-                    <div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at center, #1E1B4B 0%, var(--black-2) 100%); position: relative;">
-                        <svg width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="var(--yellow)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="opacity: 0.85; filter: drop-shadow(0 0 20px rgba(230,176,34,0.25));"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="m9 12 2 2 4-4"/></svg>
-                    </div>
-                    <div class="rule-image-overlay"></div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- PDF Tracker Download Section -->
-    <section id="tracker">
-        <div class="section-header reveal">
-            <span class="section-eyebrow">The Protocol Log</span>
-            <h2 class="section-title">Σ 90-Day Tracker PDF</h2>
-            <div class="divider-yellow" style="margin-top: 1.5rem; margin-bottom: 0;"></div>
-        </div>
-
-        <div class="tracker-panel reveal" style="text-align: center; max-width: 800px; margin: 2rem auto 0; padding: 4rem 2rem;">
-            <div style="font-size: 3rem; color: var(--yellow); margin-bottom: 1.5rem;">
-                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            </div>
-            <h3 class="font-heading" style="font-size: 1.8rem; margin-bottom: 1rem; color: var(--white);">Printable 90-Day Checklist</h3>
-            <p class="checklist-desc" style="font-size: 1rem; max-width: 600px; margin: 0 auto 2.5rem; line-height: 1.8; color: var(--grey);">
-                Print your physical 90-day tracking grid (consisting of 3 stages of 30 days each). Keep it on your desk or wall, and check off each rule daily with a pen. Uncompromising physical logging keeps you 100% accountable.
-            </p>
-            <a href="assets/sigma_90_day_tracker.pdf" download class="btn btn-primary" style="padding: 1.2rem 3rem; font-size: 0.9rem;">Download 90-Day Tracker PDF</a>
-        </div>
-    </section>
-
-    <!-- Unforgiving Failure Section -->
-    <section id="failure">
-        <div class="failure-box reveal">
-            <h2 class="failure-title font-heading">The Failure Reset</h2>
-            <p class="failure-desc">
-                The Sigma protocol is binary. If you compromise on a single rule for a single day, you do not slide, negotiate, or carry over. 
-                <strong>You restart from Day 1 immediately.</strong> Absolute integrity is the only coin.
-            </p>
-        </div>
-    </section>
-
-    <!-- FAQ Section -->
-    <section id="faq" class="full-bleed">
-        <div class="container reveal">
-            <div class="faq-grid">
-                <div class="col-left">
-                    <span class="section-eyebrow">Clarity</span>
-                    <h2 class="section-title">Common Questions</h2>
-                    <div class="divider-yellow" style="margin-top: 1.5rem; margin-bottom: 0;"></div>
-                </div>
-                <div class="col-right">
-                    <div class="faq-item reveal"><div class="faq-question">What counts as a workout?</div><div class="faq-answer">Any dedicated physical effort: gym weightlifting, running, outdoor swimming, calisthenics, or yoga. Passive stretching does not count. The session must be a full 60 minutes.</div></div>
-                    <div class="faq-item reveal"><div class="faq-question">Are the workouts outdoor?</div><div class="faq-answer">Unlike other programs, the Sigma Challenge workouts can be performed indoors or outdoors, but must run for exactly 60 minutes, 6 days a week, with one full recovery day.</div></div>
-                    <div class="faq-item reveal"><div class="faq-question">Can I skip logging a day?</div><div class="faq-answer">No. Unbroken accountability is the core. If you skip logging, you have broken Rule 6 (Daily Checklist & Log), which requires a restart from Day 1.</div></div>
-                    <div class="faq-item reveal"><div class="faq-question">What counts as mental training?</div><div class="faq-answer">Activities that actively train your mind for neuroplasticity, such as practicing a musical instrument or active language learning. Passive listening to podcasts or reading for entertainment does not count.</div></div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Founder Section (Minimalist) -->
-    <section id="founder">
-        <div class="reveal">
-            <h2 class="founder-name">KUNDAN NANDLAL</h2>
-            <p class="founder-label">Founder · Sigma Protocol</p>
-        </div>
-    </section>
-
-    <!-- CTA Section -->
-    <section id="cta">
-        <div class="reveal">
-            <div class="cta-sigma-logo">Σ</div>
-            <h2 class="cta-title">Are you <span>ready?</span></h2>
-            <p class="cta-subtext">No cost. No signups. Just your word against your comfort. Burn your bridges and step up.</p>
-            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
-                <a href="https://forms.gle/XRfM2ub7mzf88MTv8" target="_blank" class="btn btn-primary">Start Challenge</a>
-                <a href="#rules" class="btn btn-secondary">Read Rules</a>
-            </div>
-        </div>
-    </section>
-
-    <footer>
-        <div class="footer-content">
-            <div class="footer-brand"><span>Σ</span> SIGMA90</div>
-            <div class="footer-meta">kun-nan.github.io/sigma90</div>
-            <a href="https://forms.gle/XRfM2ub7mzf88MTv8" target="_blank" class="footer-link">Registration Form</a>
-        </div>
-    </footer>
-
-    <script>
-        // Scroll progress indicator
-        window.onscroll = function() {
-            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
-            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-            let scrolled = (winScroll / height) * 100;
-            document.getElementById("scroll-progress").style.width = scrolled + "%";
-        };
-
-        // Scroll Reveal animation
-        const revealOptions = { threshold: 0.1, rootMargin: "0px 0px -50px 0px" };
-        const revealObserver = new IntersectionObserver((entries, observer) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('active');
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, revealOptions);
-        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
-
-        // FAQ accordion
-        document.querySelectorAll('.faq-item').forEach(item => { 
-            item.addEventListener('click', () => item.classList.toggle('active')); 
-        });
-
-        // Smooth scroll for anchor tags
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) { target.scrollIntoView({ behavior: 'smooth' }); }
-            });
-        });
-
-        // Mobile Navigation Toggle
-        const navToggle = document.getElementById('nav-toggle');
-        const navElement = document.querySelector('nav');
-        const bodyElement = document.body;
-
-        if (navToggle) {
-            navToggle.addEventListener('click', () => {
-                navElement.classList.toggle('nav-open');
-                bodyElement.classList.toggle('no-scroll');
-            });
-        }
-
-        // Close menu when clicking on a link
-        document.querySelectorAll('.nav-links a').forEach(link => {
-            link.addEventListener('click', () => {
-                navElement.classList.remove('nav-open');
-                bodyElement.classList.remove('no-scroll');
-            });
-        });
-    </script>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar">
+<a class="logo" href="./"><b>Σ</b>&nbsp;sigma90</a>
+<nav aria-label="Main"><a href="#rules">Rules</a><a href="#tracker">Tracker</a><a href="#faq">FAQ</a><a class="btn small" href="https://forms.gle/XRfM2ub7mzf88MTv8" target="_blank" rel="noopener">Start</a></nav>
+</div></header>
+<main id="main">
+<div class="wrap hero">
+<div>
+<p class="kicker">The free 90-day discipline challenge</p>
+<h1>Six rules. 90 days. <em>A stronger you.</em></h1>
+<p class="lead">SIGMA90 builds discipline through small things done every day: train, hydrate, stay clean, practise a skill and write it down.</p>
+<div class="actions"><a class="btn" href="https://forms.gle/XRfM2ub7mzf88MTv8" target="_blank" rel="noopener">Start the challenge</a><a class="btn ghost" href="#rules">Read the rules</a></div>
+<p class="note">Free. You register through a short Google Form.</p>
+</div>
+<div class="arch"><img src="assets/hero.jpg" alt="A hiker on a mountain summit holding a flag with the Sigma symbol" width="900" height="900" fetchpriority="high"></div>
+</div>
+<section class="alt" aria-labelledby="path-h"><div class="wrap">
+<div class="head"><p class="kicker">The 90 days</p><h2 id="path-h">Three milestones, <em>one mission</em></h2><p>Ninety days is easier to face as three blocks of thirty.</p></div>
+<div class="days" style="--cols:3"><div class="stage"><div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><strong>Days 1 to 30</strong><h3>Build habits</h3><p>Set your workout time, fill your water bottle and tick the sheet. Consistency first.</p></div><div class="stage"><div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><strong>Days 31 to 60</strong><h3>Push limits</h3><p>The habits are in place. Raise the effort and get through the flat weeks.</p></div><div class="stage"><div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><strong>Days 61 to 90</strong><h3>Transform</h3><p>Finish the final block. By now this is simply how you live.</p></div></div>
+</div></section>
+<section id="rules" aria-labelledby="rules-h"><div class="wrap">
+<div class="head"><p class="kicker">What you commit to</p><h2 id="rules-h">The <em>six rules</em></h2><p>The workout applies six days a week. Water, no smoking or alcohol, mental training and your log apply every day.</p></div>
+<ol class="rules"><li class="rule"><span class="num" aria-hidden="true">1</span><div><h3>A one-hour workout, six days a week</h3><p>A full 60 minutes of gym, running, swimming, calisthenics or yoga, indoors or outdoors.</p></div><img src="assets/rule-workout.jpg" alt="A man doing push-ups on a wet park path in the evening" width="640" height="640" loading="lazy"></li><li class="rule"><span class="num" aria-hidden="true">2</span><div><h3>One full rest day a week</h3><p>No structured workouts. Let your body recover so you can keep going. Your other rules still apply.</p></div><img src="assets/rule-rest.jpg" alt="A man resting on a bench in a gym after training" width="640" height="640" loading="lazy"></li><li class="rule"><span class="num" aria-hidden="true">3</span><div><h3>3 litres of water every day</h3><p>Spread it through the day and tick it off when you reach 3 litres.</p></div><span></span></li><li class="rule"><span class="num" aria-hidden="true">4</span><div><h3>No cigarettes, no alcohol</h3><p>None for all 90 days, including weekends and celebrations.</p></div><span></span></li><li class="rule"><span class="num" aria-hidden="true">5</span><div><h3>10 minutes of mental training daily</h3><p>Practise a language or a musical instrument. It has to be active practice.</p></div><img src="assets/rule-language.jpg" alt="A woman practising a language on a tablet in a cafe" width="640" height="640" loading="lazy"></li><li class="rule"><span class="num" aria-hidden="true">6</span><div><h3>Log every day</h3><p>Tick each rule on your tracker before you sleep. A day you did not log does not count.</p></div><span></span></li></ol>
+</div></section>
+<section class="alt reset" aria-labelledby="reset-h"><div class="wrap">
+<h2 id="reset-h">Miss one rule. <em>Start again at Day 1.</em></h2>
+<p>If you break any rule on any day, including the log, your count goes back to Day 1. No carrying over and no making it up tomorrow.</p>
+</div></section>
+<section id="tracker" class="alt" aria-labelledby="tracker-h"><div class="wrap split">
+<div><p class="kicker">Printable tracker</p><h2 id="tracker-h">Put it on <em>your wall</em></h2></div>
+<div><p class="muted">A three-page PDF, one page for each 30-day block, with a row for every day and space for notes. Print it and tick each rule with a pen.</p>
+<div class="actions"><a class="btn" href="assets/sigma_90_day_tracker.pdf" download>Download the free tracker (PDF)</a></div></div>
+</div></section>
+<section id="faq" aria-labelledby="faq-h"><div class="wrap">
+<div class="split"><div><p class="kicker">Before you start</p><h2 id="faq-h">Common <em>questions</em></h2></div><div><details><summary>Is SIGMA90 free?</summary><p>Yes. There is no fee, and the tracker PDF is free to download. You register through a short Google Form.</p></details><details><summary>What counts as a workout?</summary><p>Any dedicated physical effort lasting a full 60 minutes, such as weight training, running, swimming, calisthenics or yoga. Passive stretching does not count.</p></details><details><summary>Do workouts have to be outdoors?</summary><p>No. Train indoors or outdoors, whichever lets you do the full hour.</p></details><details><summary>What counts as mental training?</summary><p>Active practice, such as learning a language or playing a musical instrument. Listening to podcasts or reading for entertainment does not count.</p></details><details><summary>Can I skip logging a day?</summary><p>No. Logging is Rule 6, so a missed log means starting again from Day 1.</p></details></div></div>
+<div class="safety"><h3>Your health comes before your streak</h3>
+<p>This is a personal challenge, not medical advice. Speak to a doctor before you start, especially if you have a health condition, are pregnant or are new to exercise. If you depend on alcohol or nicotine, get medical support before stopping, because sudden withdrawal can be dangerous. If you are ill, injured, dizzy or in pain, stop and rest. You can always begin again.</p></div>
+</div></section>
+<section class="alt final" aria-labelledby="final-h"><div class="wrap">
+<h2 id="final-h">Day 1 can be <em>today.</em></h2>
+<p>It costs nothing. Register, print your tracker and tick your first row tonight.</p>
+<div class="actions"><a class="btn" href="https://forms.gle/XRfM2ub7mzf88MTv8" target="_blank" rel="noopener">Start the challenge</a><a class="btn ghost" href="assets/sigma_90_day_tracker.pdf" download>Get the tracker</a></div>
+<div class="sign">Kundan Nandlal<span>Founder of SIGMA90</span></div>
+</div></section>
+</main>
+<footer><div class="wrap"><span>© 2026 SIGMA90</span><a href="https://kun-nan.github.io/alpha90/">Want something harder? Try alpha90</a></div></footer>
 </body>
 </html>
