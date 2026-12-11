@@ -89,7 +89,7 @@ def generate_pdf():
     
     # Table sizing
     # Letter width is 612. Printable width is 612 - 72 = 540.
-    col_widths = [45, 55, 55, 55, 55, 55, 55, 55, 110]
+    col_widths = [45, 65, 75, 60, 60, 60, 175]
 
     # Generate 3 stages (3 pages)
     for stage in range(1, 4):
@@ -104,11 +104,9 @@ def generate_pdf():
         headers = [
             Paragraph("<b>Day</b>", header_style),
             Paragraph("<b>1 Hour<br/>Workout</b>", header_style),
+            Paragraph("<b>10 Min Neuro-<br/>plasticity</b>", header_style),
             Paragraph("<b>3 Litre<br/>Water</b>", header_style),
-            Paragraph("<b>No<br/>Cigarette</b>", header_style),
-            Paragraph("<b>No<br/>Alcohol</b>", header_style),
-            Paragraph("<b>Mental Tr.<br/>(10 Min)</b>", header_style),
-            Paragraph("<b>Daily<br/>Log</b>", header_style),
+            Paragraph("<b>Clean<br/>Eating</b>", header_style),
             Paragraph("<b>Rest Day<br/>(Weekly)</b>", header_style),
             Paragraph("<b>Notes / Reflections</b>", header_style)
         ]
@@ -125,8 +123,6 @@ def generate_pdf():
             row = [
                 Paragraph(f"Day {day}", day_style),
                 Paragraph(workout_cell, cell_style),
-                Paragraph("[  ]", cell_style),
-                Paragraph("[  ]", cell_style),
                 Paragraph("[  ]", cell_style),
                 Paragraph("[  ]", cell_style),
                 Paragraph("[  ]", cell_style),
